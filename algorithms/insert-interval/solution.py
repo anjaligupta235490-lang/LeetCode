@@ -1,21 +1,28 @@
 class Solution(object):
-    def eraseOverlapIntervals(self, intervals):
+    def insert(self, intervals, newInterval):
         """
         :type intervals: List[List[int]]
-        :rtype: int
+        :type newInterval: List[int]
+        :rtype: List[List[int]]
         """
-        count = 0
-        intervals.sort(key=lambda x : x[1])
-        n = len(intervals)
-        i = 1
-        end = intervals[0][1]
-        while i < n:
-            if intervals[i][0] < end:
-                count += 1
-                
+        low = 0
+        high = len(intervals)-1
+        while low <= high:
+            mid = (low + high)//2
+            if intervals[mid][0] < newInterval[0]:
+                low = mid + 1
             else:
-                end = intervals[i][1]
+                high = mid - 1
+        intervals.insert(low, newInterval)
+        result = [intervals[0]]
+        i = 1
+        while i < len(intervals):
+            if intervals[i][0] <= result[-1][1]:
+                result[-1][0] = min(result[-1][0], intervals[i][0])
+                result[-1][1] = max(result[-1][1], intervals[i][1])
+            else:
+                result.append(intervals[i])
             i += 1
-        return count
+        return result
 
-        
+           
