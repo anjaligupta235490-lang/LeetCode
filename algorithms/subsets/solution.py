@@ -1,22 +1,17 @@
 class Solution(object):
-    def generateParenthesis(self, n):
+    def subsets(self, nums):
         """
-        :type n: int
-        :rtype: List[str]
+        :type nums: List[int]
+        :rtype: List[List[int]]
         """
         result = []
-       
-        def fun(open, close, string):
-            if close == n and open == n:
-                result.append(string)
-                return
-
-            if open < n:
-                fun(open + 1, close, string + "(")
-
-            if close < open:
-                fun(open, close + 1, string + ")")
-           
-        fun(0, 0, "")
+        n = len(nums)
+        for num in range(0, 2**n):
+            sub = []
+            for i in range(n):
+                if num & (1 << i):
+                    sub.append(nums[i])
+            result.append(sub)
         return result
-           
+
+        
