@@ -6,12 +6,13 @@ class Solution(object):
         """
         curr_max = nums[0]
         curr_min = nums[0]
-        ans = curr_max
+        ans = nums[0]
         for i in range(1, len(nums)):
-            old_max = curr_max
-            old_min = curr_min
-            curr_max = max(nums[i], nums[i]*old_min, nums[i]*old_max)
-            curr_min = min(nums[i], nums[i]*old_min, nums[i]*old_max)
+            if nums[i] < 0:
+                curr_max, curr_min = curr_min, curr_max
+           
+            curr_max = max(nums[i], nums[i]*curr_max)
+            curr_min = min(nums[i], nums[i]*curr_min)
             ans = max(ans, curr_max)
         return ans
 
