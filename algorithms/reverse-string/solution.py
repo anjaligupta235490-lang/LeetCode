@@ -1,7 +1,6 @@
 class Solution(object):
     def reverseString(self, s):
-        left = 0
-        right = len(s) - 1
+        
         def reverseS(left, right):
             if left >= right:
                 return
