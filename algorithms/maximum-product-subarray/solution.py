@@ -1,31 +1,17 @@
 class Solution(object):
-    def letterCombinations(self, digits):
+    def maxProduct(self, nums):
         """
-        :type digits: str
-        :rtype: List[str]
+        :type nums: List[int]
+        :rtype: int
         """
-        phone = {
-            "2": "abc",
-            "3": "def",
-            "4": "ghi",
-            "5": "jkl",
-            "6": "mno",
-            "7": "pqrs",
-            "8": "tuv",
-            "9": "wxyz"
-        }
-        result = []
-        def fun(index, string):
-            if index == len(digits):
-                result.append(string)
-                return 
-            digit = digits[index]
-            letters = phone[digit]
-            for letter in letters:
-                fun(index + 1, string + letter)
-            
-        fun(0, "")
-        return result
+        curr_max = nums[0]
+        curr_min = nums[0]
+        ans = curr_max
+        for i in range(1, len(nums)):
+            old_max = curr_max
+            old_min = curr_min
+            curr_max = max(nums[i], nums[i]*old_min, nums[i]*old_max)
+            curr_min = min(nums[i], nums[i]*old_min, nums[i]*old_max)
+            ans = max(ans, curr_max, curr_min)
+        return ans
 
-
-        
