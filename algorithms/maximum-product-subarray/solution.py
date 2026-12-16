@@ -12,6 +12,6 @@ class Solution(object):
             old_min = curr_min
             curr_max = max(nums[i], nums[i]*old_min, nums[i]*old_max)
             curr_min = min(nums[i], nums[i]*old_min, nums[i]*old_max)
-            ans = max(ans, curr_max, curr_min)
+            ans = max(ans, curr_max)
         return ans
 
