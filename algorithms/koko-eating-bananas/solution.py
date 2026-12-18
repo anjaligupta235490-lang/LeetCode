@@ -9,7 +9,11 @@ class Solution(object):
         high = max(piles)
         while low <= high:
             mid = (low + high)//2
-            d = sum((pile + mid -1)// mid for pile in piles)
+            d = 0
+            for pile in piles:
+                d += (pile + mid -1)// mid
+                if d > h:
+                    break
             if d <= h:
                 high = mid - 1
             else:
