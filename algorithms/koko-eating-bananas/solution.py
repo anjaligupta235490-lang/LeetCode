@@ -5,8 +5,8 @@ class Solution(object):
         :type h: int
         :rtype: int
         """
-        # low = 1 unnessary calculation
-        low = (sum(piles) + h - 1)//h
+        low = 1    #unnessary calculation
+        # low = (sum(piles) + h - 1)//h
         high = max(piles)
         while low <= high:
             mid = (low + high)//2
