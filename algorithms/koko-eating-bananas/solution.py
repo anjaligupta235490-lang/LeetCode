@@ -1,29 +1,20 @@
 class Solution(object):
-    def findKthPositive(self, arr, k):
+    def minEatingSpeed(self, piles, h):
         """
-        :type arr: List[int]
-        :type k: int
+        :type piles: List[int]
+        :type h: int
         :rtype: int
         """
-        # missing = []
-        # n = arr[len(arr)-1]
-        # for i in range(1,n+k+1):
-        #     if i not in arr:
-        #         missing.append(i)
-        #     if len(missing) == k:
-        #         return missing[k-1]
-        low = 0
-        high = len(arr)-1
+        low = 1
+        high = max(piles)
         while low <= high:
             mid = (low + high)//2
-            missing = arr[mid] - (mid+1)
-            if missing < k:
-                low =  mid + 1
-            else:
+            d = sum((pile + mid -1)// mid for pile in piles)
+            if d <= h:
                 high = mid - 1
-        return high + k + 1
-
-
+            else:
+                low = mid + 1
+        return low
 
 
 
