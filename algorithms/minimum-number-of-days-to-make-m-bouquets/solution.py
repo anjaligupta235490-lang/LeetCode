@@ -1,26 +1,40 @@
 class Solution(object):
-    def minEatingSpeed(self, piles, h):
+    def minDays(self, bloomDay, m, k):
         """
-        :type piles: List[int]
-        :type h: int
+        :type bloomDay: List[int]
+        :type m: int
+        :type k: int
         :rtype: int
         """
-        low = 1    #unnessary calculation
-        # low = (sum(piles) + h - 1)//h
-        high = max(piles)
+        if m*k > len(bloomDay):
+            return -1
+        low = min(bloomDay)
+        high = max(bloomDay)
+        ans = -1
         while low <= high:
             mid = (low + high)//2
-            d = 0
-            for pile in piles:
-                d += (pile + mid -1)// mid
-                if d > h:
-                    break
-            if d <= h:
+            count = 0
+            bouquets = 0
+            for i in range(len(bloomDay)):
+                if bloomDay[i] <= mid:
+                    count += 1
+                    if count == k:
+                        bouquets += 1
+                        count = 0
+                else:
+                    count = 0
+            if bouquets >= m:
+                ans = mid
                 high = mid - 1
+
             else:
                 low = mid + 1
-        return low
+
+        return ans
 
 
+
+       
+        
 
         
