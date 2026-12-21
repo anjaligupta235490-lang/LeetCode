@@ -1,35 +1,25 @@
 class Solution(object):
-    def spiralOrder(self, matrix):
+    def combinationSum(self, candidates, target):
         """
-        :type matrix: List[List[int]]
-        :rtype: List[int]
-        """
+        :type candidates: List[int]
+        :type target: int
+        :rtype: List[List[int]]
+        """ 
         res = []
-        top = 0
-        bottom = len(matrix) -1
-        left = 0
-        right = len(matrix[0])-1
-        while top <= bottom and left <= right:
-            # top
-            for i in range(left, right  + 1):
-                res.append(matrix[top][i])
-            top += 1
-            # right
-            for i in range(top, bottom+ 1):
-                res.append(matrix[i][right])
-            right -= 1
-            # bottom
-            if top <= bottom:
-                for i in range(right, left- 1, -1):
-                    res.append(matrix[bottom][i])
-                bottom -= 1
-            # left
-            if left <= right:
-                for i in range(bottom, top - 1, -1):
-                    res.append(matrix[i][left])
-                left += 1
+        def fun(index, target, ds):
+            if index == len(candidates):
+                if target == 0:
+                    res.append(ds[:])
+                return
+            if candidates[index] <= target:
+                ds.append(candidates[index])
+                fun(index, target - candidates[index], ds)
+                ds.pop()
+            fun(index + 1, target, ds)
+        fun(0, target, [])
         return res
 
-                
+            
 
 
+        
