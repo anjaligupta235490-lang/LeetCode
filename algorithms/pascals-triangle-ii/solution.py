@@ -1,24 +1,15 @@
 class Solution(object):
-    def subsetsWithDup(self, nums):
+    def getRow(self, rowIndex):
         """
-        :type nums: List[int]
-        :rtype: List[List[int]]
+        :type rowIndex: int
+        :rtype: List[int]
         """
-        nums.sort()
         res = []
-        def fun(ind, ds):
-            res.append(ds[:])
-            
-            for i in range(ind, len(nums)):
-                if i != ind and nums[i] == nums[i-1]:
-                    continue
-                ds.append(nums[i])
-                fun(i+1, ds)
-                ds.pop()
-        fun(0, [])
+        ans = 1
+        res.append(ans)
+        for i in range(1, rowIndex + 1):
+            ans = ans*(rowIndex - i+1)
+            ans = ans//i
+            res.append(ans)
         return res
-                
-                
-
-
         
