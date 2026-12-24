@@ -2,7 +2,7 @@
 
 **Difficulty:** Hard
 
-**Language:** Python
+**Language:** Python3
 
 ## Problem
 
