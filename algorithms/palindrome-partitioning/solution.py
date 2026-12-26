@@ -1,20 +1,24 @@
-class Solution:
-    def combinationSum3(self, k: int, n: int) -> list[list[int]]:
+class Solution(object):
+    def partition(self, s):
+        """
+        :type s: str
+        :rtype: List[List[str]]
+        """
         ans = []
-        def fun(start, n, ds):
-            if len(ds) == k:
-                if n == 0:
-                    ans.append(ds[:])
-                    return
-            for i in range(start, 10):
-                if i > n:
-                    break
-               
-                ds.append(i)
-                fun(i + 1, n - i, ds)
-                ds.pop()
-        fun(1, n, [])
+        def fun(i, ds):
+            if i == len(s):
+                ans.append(ds[:])
+                return
+            
+            for j in range(i, len(s)):
+                sub = s[i:j+1]
+                if sub == sub[::-1]:
+                    ds.append(sub)
+                    fun(j + 1, ds)
+                    ds.pop()
+                   
+           
+        fun(0, [])
         return ans
-
-                
+           
         
