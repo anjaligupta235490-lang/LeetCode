@@ -1,37 +1,33 @@
 class Solution(object):
-    def findPermutationDifference(self, s, t):
+    def exist(self, board, word):
         """
-        :type s: str
-        :type t: str
-        :rtype: int
+        :type board: List[List[str]]
+        :type word: str
+        :rtype: bool
         """
-        # i = 0
-        # j = 0
-        # sum = 0
-        # while i < len(s) and j < len(t):
-        #     if s[i] == t[j]:
-        #         sum += abs(i - j)
-        #         i += 1
-        #     else:
-        #         j += 1
-        # return sum
-        pos_s = {}
-        pos_t = {}
-        for i in range(len(s)):
-            ch_s = s[i]
-            ch_t = t[i]
-            if ch_s not in pos_s:
-                pos_s[ch_s] = []
-            if ch_t not in pos_t:
-                pos_t[ch_t] = []
-            pos_s[ch_s].append(i)
-            pos_t[ch_t].append(i)
-        ans = 0
-        for ch in pos_s:
-            for i in range(len(pos_s[ch])):
-                ans += abs(pos_s[ch][i] - pos_t[ch][i])
-        return ans
-                
-                
-            
+        def exists(board, i, j, word, ind):
+            if i < 0 or i >= len(board) or j < 0 or j >= len(board[0]):
+                return False
+            if board[i][j] == '*' or board[i][j] != word[ind]:
+                return False
+            if ind == len(word) - 1:
+                return True
+            ch = board[i][j]
+            board[i][j] = '*'
+            res = (exists(board, i+1, j, word, ind + 1) or 
+            exists(board, i-1, j, word, ind + 1) or 
+            exists(board, i, j + 1, word, ind + 1) or  
+            exists(board, i, j - 1, word, ind + 1))
+            board[i][j] = ch
+            return res
+
+
+
+        # word_arr = list(word)
+        for i in range(len(board)):
+            for j in range(len(board[0])):
+                if board[i][j] == word[0] and exists(board, i, j, word, 0):
+                    return True
+        return False
+
         
