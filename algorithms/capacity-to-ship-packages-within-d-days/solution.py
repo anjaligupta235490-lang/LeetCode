@@ -1,19 +1,33 @@
 class Solution(object):
-    def singleNonDuplicate(self, nums):
+    def shipWithinDays(self, weights, days):
         """
-        :type nums: List[int]
+        :type weights: List[int]
+        :type days: int
         :rtype: int
-        """
-        low = 0
-        high = len(nums)-1
-        while low < high:
+        """ 
+        def findDays(weights, cap):
+            days = 1
+            load = 0
+            for i in range(len(weights)):
+                if (weights[i] + load) > cap:
+                    days += 1
+                    load = weights[i]
+
+                else:
+                    load += weights[i]
+            return days
+        low = max(weights)
+        high = sum(weights)
+        while low <= high:
             mid = (low + high)//2
-            if mid %2 != 0:
-                mid -= 1
-            if nums[mid] == nums[mid+1]:
-                low = mid + 2
+            numberOfDays = findDays(weights, mid)
+            if numberOfDays <= days:
+                high = mid - 1
             else:
-                high = mid
-        return nums[low]
-            
+                low = mid + 1
+        return low
+
+
+
+
         
