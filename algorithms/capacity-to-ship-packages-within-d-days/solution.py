@@ -8,13 +8,13 @@ class Solution(object):
         def findDays(weights, cap):
             days = 1
             load = 0
-            for i in range(len(weights)):
-                if (weights[i] + load) > cap:
+            for weight in weights:
+                if (weight + load) > cap:
                     days += 1
-                    load = weights[i]
+                    load = weight
 
                 else:
-                    load += weights[i]
+                    load += weight
             return days
         low = max(weights)
         high = sum(weights)
