@@ -1,33 +1,35 @@
 class Solution(object):
-    def shipWithinDays(self, weights, days):
+    def splitArray(self, nums, k):
         """
-        :type weights: List[int]
-        :type days: int
+        :type nums: List[int]
+        :type k: int
         :rtype: int
-        """ 
-        def findDays(weights, cap):
-            days = 1
-            load = 0
-            for weight in weights:
-                if (weight + load) > cap:
-                    days += 1
-                    load = weight
-
+        """
+        def isPossible(nums,mid):
+            count = 1
+            tempSum = 0
+            for i in range(len(nums)):
+                if (tempSum + nums[i]) <= mid:
+                    tempSum += nums[i]
                 else:
-                    load += weight
-            return days
-        low = max(weights)
-        high = sum(weights)
+                    count += 1
+                    tempSum = nums[i]
+
+            return count
+                
+
+        low = max(nums)
+        high = sum(nums)
         while low <= high:
             mid = (low + high)//2
-            numberOfDays = findDays(weights, mid)
-            if numberOfDays <= days:
+            count = isPossible(nums, mid) # number of subarray possible if max sum is mid
+            if count <= k:
                 high = mid - 1
             else:
                 low = mid + 1
         return low
 
+        
 
-
-
+        
         
