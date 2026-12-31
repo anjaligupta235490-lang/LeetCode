@@ -8,12 +8,12 @@ class Solution(object):
         def isPossible(nums,mid):
             count = 1
             tempSum = 0
-            for i in range(len(nums)):
-                if (tempSum + nums[i]) <= mid:
-                    tempSum += nums[i]
+            for num in nums:
+                if (tempSum + num) <= mid:
+                    tempSum += num
                 else:
                     count += 1
-                    tempSum = nums[i]
+                    tempSum = num
 
             return count
                 
