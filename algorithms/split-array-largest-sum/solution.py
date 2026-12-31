@@ -14,6 +14,7 @@ class Solution(object):
                 else:
                     count += 1
                     tempSum = num
+                
 
             return count
                 
