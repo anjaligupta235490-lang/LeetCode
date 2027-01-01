@@ -5,7 +5,7 @@ class Solution(object):
         :rtype: int
         """
         count = 0
-        ele = nums[0]
+       
         for num in nums:
             if count == 0:
                 count = 1
