@@ -17,7 +17,7 @@ class Solution(object):
         count1 = 0
         for i in range(len(nums)):
             if nums[i] == ele:
-                count += 1
-        if count > len(nums)//2:
+                count1 += 1
+        if count1 > len(nums)//2:
             return ele
         return -1
